@@ -15,18 +15,15 @@ Open [Frozen vs Finetuned (SAM and MedSAM)](notebooks/compare_frozen_and_fine_tu
 
 MedSAM had the higher initial score. After fine-tuning, the paired difference between models was small (Wilcoxon signed-rank p = 0.173).
 
+## Follow the experiment
 
-## Explore the code
+1. **Prepare the slices.** [Cache the images, masks and boxes](training/cache_slices.py), then [normalise a copy for SAM](training/renorm_sam_cache.py).
+2. **Establish the baseline.** Evaluate frozen [SAM ViT-B](evaluation/evaluate_frozen_sam_vit_b.py) and [MedSAM ViT-B](evaluation/evaluate_frozen_medsam_vit_b.py).
+3. **Adapt the decoders.** The two training scripts are [SAM](training/finetune_sam_batched.py) and [MedSAM](training/finetune_medsam_batched.py). Evaluate the resulting checkpoints using the corresponding [SAM](evaluation/eval_finetuned_sam_vitb.py) and [MedSAM](evaluation/eval_finetuned_medsam.py) scripts.
+4. **Inspect the evidence.** The [paired comparison](notebooks/compare_frozen_and_fine_tuned.ipynb) analyses the change in Dice for the same subjects. The [conformal prediction notebook](notebooks/conformal_medsam_fine_tuned.ipynb) illustrates the reliability analysis for fine-tuned MedSAM.
 
-| Directory | Contents |
-| --- | --- |
-| [Training](training/) | Slice caching, intensity normalisation and decoder fine-tuning for SAM and MedSAM. |
-| [Evaluation](evaluation/) | Model sweeps, lesion fragmentation, and single-box and multiple-box experiments. |
-| [Analysis notebooks](notebooks/) | Paired model comparisons and conformal lower-bound evaluations on imaging-site splits. |
-| [Exploratory models](exploratory/) | Additional BiomedParse and MedSAM3 scripts, separate from the reported SAM and MedSAM comparison. |
+## Inputs
 
-## Running the experiments
-
-The scripts use the original research workspace layout. Before running a script, check its input paths, output paths and checkpoint settings. Model inference and training require the appropriate GPU environment, authorised ATLAS data and checkpoints. The notebooks analyse per-subject result tables from the experiments. Notebook outputs are cleared for this release.
+These original scripts use paths from the research workspace. Training and inference require an appropriate GPU environment, authorised ATLAS data and the model checkpoints. The notebooks read experiment-specific result tables. Their saved outputs have been cleared for public sharing.
 
 [ATLAS dataset and access information](https://fcon_1000.projects.nitrc.org/indi/retro/atlas.html)
